@@ -62,6 +62,49 @@ def agregar_estudiante(lista):
     }
     lista.append(estudiante)
 
-agregar_estudiante(estudiantes)
+#agregar_estudiante(estudiantes)
 
+#Buscar estudiante
+def buscar_estudiante(valor,lista):
+    for posicion,estudiante in enumerate(lista):
+        if estudiante["nombre"]==valor:
+            return posicion
+    return -1
 
+#menu
+def mostrar_menu():
+    menu="""
+========== MENÚ PRINCIPAL ==========
+1. Agregar estudiante
+2. Buscar estudiante
+3. Eliminar estudiante
+4. Actualizar estados
+5. Mostrar estudiantes
+6. Salir
+=====================================
+"""
+    print(menu)
+
+def opciones_menu():
+    try:
+        valor=int(input("Ingrese opción(1-6)"))
+        if valor<1 or valor > 6:
+            return False
+        else:
+            return valor
+    except:
+        print("Ingrese numeros")
+
+def menu():
+    while True:
+        opcion=opciones_menu()    
+        if opcion==1:
+            agregar_estudiante(estudiantes)
+        if opcion==2:
+            nombre_estudiante=input("Ingrese nombre de estudiante a buscar")
+            posicion=buscar_estudiante(nombre_estudiante,estudiantes)
+            if posicion == -1:
+                print("Estudiante no encontrado")
+            else:
+                print(estudiantes[posicion])
+menu()
