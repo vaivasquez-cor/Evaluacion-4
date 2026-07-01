@@ -7,31 +7,30 @@ def validar_nombre(valor):
     else:
         return True
     
-#validar_nombre("")
+
 
 def validar_edad(valor):#int
     if valor > 0:
         return True
     else:
         return False
-#validar_edad(0)
 
 def validar_nota(valor):#float
     if valor >= 1.0 and valor <= 7.0:
         return True
     else:
         return False
-#validar_nota(7.1)
+
 
 def agregar_estudiante(lista):
-    #nombre
+    
     while True:
         nombre=input("Ingrese nombre del o la estudiante")
         if validar_nombre(nombre):
             print("Nombre registrado")
             break
         else:
-            print("Error! Nombre no puede estar vacio o solo contener espacios")
+            print("Error! Nombre no puede estar vacío ni solo contener espacios")
 
     while True:
         try:
@@ -56,13 +55,12 @@ def agregar_estudiante(lista):
     
     estudiante={
         "nombre":nombre,
-        "edad":edad,
-        "nota":nota,
+        "edad":int(edad),
+        "nota":float(nota),
         "aprobado":False
     }
     lista.append(estudiante)
 
-#agregar_estudiante(estudiantes)
 
 #Buscar estudiante
 def buscar_estudiante(valor,lista):
@@ -90,6 +88,8 @@ def actualizar_datos(lista):
 
 
 def mostrar_estudiantes(lista):
+    if not lista:
+        return False
     for posicion in lista:
         print("Nombre:",posicion["nombre"])
         print("Edad:",posicion["edad"])
@@ -134,12 +134,15 @@ def menu():
             if posicion == -1:
                 print("El estudiante",nombre_estudiante," no se encuentra registrado")
             else:
-                print(estudiantes[posicion])#arreglar
-                #for posiciones in estudiantes:
-                    #if posiciones==posicion:
-                        #print("Nombre:",posiciones["nombre"])
-                        #print("Edad:",posiciones["edad"])
-                        #print("Nota:",posiciones["nota"])
+                for posicion in estudiantes:
+                    print("Nombre:",posicion["nombre"])
+                    print("Edad:",posicion["edad"])
+                    print("Nota:",posicion["nota"])
+                    if posicion["aprobado"]:
+                        print("Estado: APROBADO")
+                    else:
+                        print("Estado: DESAPROBADO")
+                    
         if opcion==3:
             nombre_estudiante=input("Ingrese nombre de estudiante a eliminar")
             posicion=eliminar_estudiante(nombre_estudiante,estudiantes)
@@ -148,11 +151,14 @@ def menu():
             else:
                 print("Estudiante eliminado")
         if opcion==4:
-            actualizar_datos(estudiantes)
-            print("datos actualizados")
+            if actualizar_datos(estudiantes)==False:
+                print("No existe estudiantes registrados")
+            else:
+                print("Datos actualizados")
         if opcion==5:
             actualizar_datos(estudiantes)
-            mostrar_estudiantes(estudiantes)
+            if mostrar_estudiantes(estudiantes) == False:
+                print("No existen estudiantes registrados")
         if opcion==6:
             print("Gracias por usar el sistema. Vuelva Pronto")
             exit()
