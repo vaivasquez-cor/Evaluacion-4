@@ -71,6 +71,34 @@ def buscar_estudiante(valor,lista):
             return posicion
     return -1
 
+#eliminar estudiante
+def eliminar_estudiante(valor,lista):
+    buscar_estudiante(valor,lista)
+    if buscar_estudiante==-1:
+        return False
+    else:
+        lista.pop(buscar_estudiante(valor,lista))
+
+def actualizar_datos(lista):
+    if not lista:
+        return False
+    for estudiante in lista:
+        if estudiante["nota"]>=4.0:
+            estudiante["aprobado"]=True
+        else:
+            estudiante["aprobado"]=False
+
+
+def mostrar_estudiantes(lista):
+    for posicion in lista:
+        print("Nombre:",posicion["nombre"])
+        print("Edad:",posicion["edad"])
+        print("Nota:",posicion["nota"])
+        if posicion["aprobado"]:
+            print("Estado: APROBADO")
+        else:
+            print("Estado: DESAPROBADO")
+        print("********************************************")
 #menu
 def mostrar_menu():
     menu="""
@@ -104,7 +132,29 @@ def menu():
             nombre_estudiante=input("Ingrese nombre de estudiante a buscar")
             posicion=buscar_estudiante(nombre_estudiante,estudiantes)
             if posicion == -1:
+                print("El estudiante",nombre_estudiante," no se encuentra registrado")
+            else:
+                print(estudiantes[posicion])#arreglar
+                #for posiciones in estudiantes:
+                    #if posiciones==posicion:
+                        #print("Nombre:",posiciones["nombre"])
+                        #print("Edad:",posiciones["edad"])
+                        #print("Nota:",posiciones["nota"])
+        if opcion==3:
+            nombre_estudiante=input("Ingrese nombre de estudiante a eliminar")
+            posicion=eliminar_estudiante(nombre_estudiante,estudiantes)
+            if posicion == -1:
                 print("Estudiante no encontrado")
             else:
-                print(estudiantes[posicion])
+                print("Estudiante eliminado")
+        if opcion==4:
+            actualizar_datos(estudiantes)
+            print("datos actualizados")
+        if opcion==5:
+            actualizar_datos(estudiantes)
+            mostrar_estudiantes(estudiantes)
+        if opcion==6:
+            print("Gracias por usar el sistema. Vuelva Pronto")
+            exit()
+            
 menu()
